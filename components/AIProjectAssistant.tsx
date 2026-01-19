@@ -18,8 +18,12 @@ const AIProjectAssistant: React.FC = () => {
     try {
       const result = await getProjectAdvice(input);
       setBrief(result);
-    } catch (err) {
-      setError('System Offline. Please call directly.');
+    } catch (err: any) {
+      if (err.message === 'Service Not Configured') {
+        setError('AI Planner Coming Soon. Please Request Estimate.');
+      } else {
+        setError('System Offline. Please call directly.');
+      }
     } finally {
       setLoading(false);
     }
@@ -57,7 +61,7 @@ const AIProjectAssistant: React.FC = () => {
                     <label className="absolute -top-6 left-0 text-[10px] font-bold text-white/20 uppercase tracking-[0.3em] group-focus-within:text-[#c5a059] transition-all">
                       Project Description
                     </label>
-                    <textarea 
+                    <textarea
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="e.g. A mid-century modern beach estate with floor-to-ceiling glass and smart-grid integration..."
@@ -65,8 +69,8 @@ const AIProjectAssistant: React.FC = () => {
                       required
                     />
                   </div>
-                  
-                  <button 
+
+                  <button
                     type="submit"
                     disabled={loading}
                     className="w-full py-8 border border-[#c5a059] text-[#c5a059] font-bold text-xs tracking-[0.4em] uppercase hover:bg-[#c5a059] hover:text-black transition-all group flex items-center justify-center gap-4"
